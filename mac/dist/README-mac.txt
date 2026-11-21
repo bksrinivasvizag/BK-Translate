@@ -11,23 +11,26 @@ WHAT YOU NEED
   - Nothing else to install. The app uses macOS's own Opus audio codec.
 
 
-INSTALL
-  1. Double-click bktranslation.dmg.
-  2. Drag "bktranslation" onto the "Applications" folder.
-  3. Eject the disk image (right-click it on the Desktop > Eject).
+INSTALL OR RUN PORTABLE
+  - Disk image: open bktranslation.dmg, drag bktranslation to Applications,
+    and eject the disk image. Open the copy in Applications.
+  - Portable: extract BK-Translate-macOS-Portable.zip to a writable folder
+    and launch the extracted app. Both editions use the same settings.
+  - These builds are ad-hoc signed and unnotarized unless your distributor
+    provides a notarized build. macOS may refuse to open unnotarized downloads.
+
+UNINSTALL
+  1. Open bktranslation and turn off Start at login under Startup and background.
+  2. Quit bktranslation from the menu bar or the application menu.
+  3. Move the app in Applications (or the extracted portable app) to Trash.
+  4. If the app was already removed and a startup entry remains, remove
+     the app-owned ~/Library/LaunchAgents/app.bktranslation.plist and
+     sign out and back in. This stops it from loading at the next login.
+  Settings stay in ~/Library/Application Support/bktranslation. For a
+  full reset, remove that folder after quitting the app.
 
 FIRST START
-  The app is not signed with an Apple Developer ID, so macOS blocks it
-  the first time:
-  1. Open Applications and double-click bktranslation. macOS says it
-     cannot verify the app. Click "Done" (or "OK").
-  2. Open System Settings > Privacy & Security, scroll down to the
-     message about bktranslation and click "Open Anyway". Confirm with
-     your password or Touch ID.
-  3. Open bktranslation again and click "Open".
-  You only do this once per Mac.
-
-  macOS then asks two questions - click "Allow" for both:
+  macOS may ask two questions - click "Allow" for both:
   - "bktranslation would like to access the microphone"
   - "Allow bktranslation to find devices on local networks?"
   Without Local Network permission the app cannot send to or receive

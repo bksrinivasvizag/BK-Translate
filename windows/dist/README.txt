@@ -7,18 +7,25 @@
 ==========================================================================
 
 WHAT YOU NEED
-  - Windows 10 or Windows 11.
-  - Nothing to install. The app uses the .NET Framework 4.8 that is
-    already part of Windows.
-  - One file: bktranslation.exe (about 400 KB). Put it in a folder where
-    it can stay, for example Documents\bktranslation, especially if you
-    use "Start with Windows".
+  - Windows 10 or Windows 11 with .NET Framework 4.8.
 
+INSTALL OR RUN PORTABLE
+  - Installer: run BK-Translate-Windows-Setup.exe. It installs for your
+    Windows account and adds BK Translate to the Start menu.
+  - Portable: extract BK-Translate-Windows-Portable.zip to a folder you
+    control, then run bktranslation.exe. Use a stable path if you enable
+    Start with Windows. Both editions use the same per-user settings.
+  - These builds are unsigned unless your distributor signs them.
 
-FIRST START
-  Double-click bktranslation.exe.
-  If Windows shows "Windows protected your PC", click "More info", then
-  "Run anyway". (This appears because the exe is not code-signed.)
+UNINSTALL
+  - Right-click the tray icon and choose Exit. Closing the window can leave
+    the app running.
+  - Installer: remove BK Translate from Settings > Apps. Its uninstaller
+    removes the Start menu shortcut and the startup entry if it points to
+    this installation.
+  - Portable: turn off Start with Windows before exiting, then remove
+    the extracted files. Settings are retained. For a full reset of
+    either edition, remove %APPDATA%\bktranslation after closing the app.
 
 
 SEND (stream a microphone)

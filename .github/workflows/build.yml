@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   windows:
-    name: Windows executable
+    name: Windows installer and portable ZIP
     runs-on: windows-2025
     timeout-minutes: 15
     steps:
@@ -21,32 +21,46 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
-      - name: Build Windows executable
+      - name: Set up Inno Setup 6
         shell: pwsh
-        run: ./windows/build.ps1
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path -LiteralPath $compiler)) {
+            choco install innosetup --yes --no-progress --version=6.7.3
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Build Windows installer and portable ZIP
+        shell: pwsh
+        run: ./windows/package.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: BK-Translate-Windows
           path: |
-            windows/dist/bktranslation.exe
-            windows/dist/README.txt
+            windows/dist/BK-Translate-Windows-Setup.exe
+            windows/dist/BK-Translate-Windows-Portable.zip
           if-no-files-found: error
 
   macos:
-    name: macOS universal disk image
+    name: macOS universal DMG and portable ZIP
     runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Build and verify universal disk image
+      - name: Build and verify both macOS packages
         run: |
           bash mac/build-mac.sh
           lipo mac/build/bktranslation.app/Contents/MacOS/bktranslation -verify_arch arm64 x86_64
           hdiutil verify mac/build/bktranslation.dmg
+          portable="$(mktemp -d)"
+          ditto -x -k mac/build/BK-Translate-macOS-Portable.zip "$portable"
+          codesign --verify --strict "$portable/bktranslation.app"
+          test -f "$portable/README.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: BK-Translate-macOS-Universal
-          path: mac/build/bktranslation.dmg
+          path: |
+            mac/build/bktranslation.dmg
+            mac/build/BK-Translate-macOS-Portable.zip
           if-no-files-found: error

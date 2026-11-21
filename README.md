@@ -1,34 +1,40 @@
 # BK Translate
 
-BK Translate sends and receives live translation audio over a local network. This repository contains the Windows and macOS apps.
+BK Translate sends and receives live translation audio over a local network.
+
+## Packages
+
+| Platform | Installer | Portable |
+| --- | --- | --- |
+| Windows 10 and 11 | `BK-Translate-Windows-Setup.exe` installs for the current user and adds a Start menu shortcut. | Extract `BK-Translate-Windows-Portable.zip` and run `bktranslation.exe`. |
+| macOS 13 and newer | Open `bktranslation.dmg` and drag the app to Applications. | Extract `BK-Translate-macOS-Portable.zip` and open the app from a folder you control. |
+
+Each package includes a platform guide with uninstall steps. Both editions on a platform share per-user settings. Turn off any startup option before removing a portable copy.
+
+The Windows packages are unsigned. The macOS packages use an ad-hoc signature and are unnotarized. For public distribution, sign the Windows executable and installer with a trusted code-signing identity, and sign the Mac app with Apple Developer ID and notarize the distributed packages.
 
 ## Build on GitHub
 
-The **Build BK Translate** workflow runs on pushes to `main` and on pull requests. You can also start it from **Actions → Build BK Translate → Run workflow**. When both jobs finish, open the run and download its artifacts:
-
-- **BK-Translate-Windows** contains `bktranslation.exe` and the Windows guide, including the bundled Opus license notice.
-- **BK-Translate-macOS-Universal** contains `bktranslation.dmg` for Apple Silicon and Intel.
-
-GitHub Actions artifacts are available to people with access to the repository. The builds use an unsigned Windows executable and an ad-hoc signed, unnotarized macOS app.
+**Build BK Translate** runs on pushes to `main` and on pull requests. To run it manually, choose **Actions → Build BK Translate → Run workflow**. Download **BK-Translate-Windows** and **BK-Translate-macOS-Universal** from the run's artifacts.
 
 ## Build locally
 
 ### Windows
 
-From the repository root on 64-bit Windows with the .NET 8 SDK and .NET Framework 4.8 installed:
+Install the .NET 8 SDK, .NET Framework 4.8, and Inno Setup 6. From the repository root:
 
 ```powershell
-.\windows\build.ps1
+.\windows\package.ps1
 ```
 
-The executable is written to `windows/dist/bktranslation.exe`. The build embeds the checked-in Concentus DLL. See the [Windows guide](windows/dist/README.txt) for setup and license details.
+The setup EXE and portable ZIP are written to `windows/dist/`. To build only the standalone executable, run `.\windows\build.ps1`. See the [Windows guide](windows/dist/README.txt) for setup and for the bundled Concentus license notice.
 
 ### macOS
 
-From the repository root on macOS 13 or later with Xcode Command Line Tools installed:
+Install Xcode Command Line Tools on macOS 13 or later and run:
 
 ```bash
 bash mac/build-mac.sh
 ```
 
-The universal app and disk image are written to `mac/build/`. See the [macOS guide](mac/README-mac.txt) for setup.
+The universal app, DMG, and portable ZIP are written to `mac/build/` and support Apple Silicon and Intel. See the [macOS guide](mac/README-mac.txt) for setup.

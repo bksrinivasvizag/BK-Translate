@@ -3,3 +3,5 @@ Thumbs.db
 **/dist/*.exe
 **/dist/*.dmg
 /mac/build/
+/backups/
+**/dist/*.zip
