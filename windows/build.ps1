@@ -7,9 +7,19 @@ Set-Location $here
 $fw = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $facade = Get-ChildItem "$env:WINDIR\Microsoft.NET\assembly\GAC_MSIL\System.Runtime" -Recurse -Filter System.Runtime.dll |
           Select-Object -First 1
-$csc = Get-ChildItem "$env:ProgramFiles\dotnet\sdk\*\Roslyn\bincore\csc.dll" | Sort-Object FullName -Descending |
-       Select-Object -First 1
-if (-not $csc) { throw "C# compiler not found. Install the .NET SDK." }
+$sdkVersion = & dotnet --version
+if ($LASTEXITCODE -ne 0) { throw "Install the .NET SDK." }
+$sdkPattern = '^' + [regex]::Escape($sdkVersion.Trim()) + ' \[(?<path>.+)\]$'
+$csc = $null
+foreach ($sdk in (& dotnet --list-sdks)) {
+    if ($sdk -match $sdkPattern) {
+        $csc = Join-Path $Matches.path "$sdkVersion\Roslyn\bincore\csc.dll"
+        break
+    }
+}
+if (-not $csc -or -not (Test-Path -LiteralPath $csc)) {
+    throw "C# compiler not found for .NET SDK $sdkVersion."
+}
 if (-not $facade) { throw "System.Runtime facade not found (.NET Framework 4.5+ required)." }
 if (-not (Test-Path "lib\Concentus.dll")) { throw "lib\Concentus.dll is missing." }
 
@@ -71,6 +81,6 @@ $cscArgs = @(
     "/r:$fw\System.Drawing.dll", "/r:$fw\System.Windows.Forms.dll",
     "/r:$($facade.FullName)", '/r:lib\Concentus.dll'
 ) + $sources
-& dotnet $csc.FullName @cscArgs
+& dotnet $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 Get-Item dist\bktranslation.exe | Select-Object Name, Length, LastWriteTime

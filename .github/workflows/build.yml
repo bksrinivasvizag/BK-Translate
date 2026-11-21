@@ -1,0 +1,52 @@
+name: Build BK Translate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows executable
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Build Windows executable
+        shell: pwsh
+        run: ./windows/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BK-Translate-Windows
+          path: |
+            windows/dist/bktranslation.exe
+            windows/dist/README.txt
+          if-no-files-found: error
+
+  macos:
+    name: macOS universal disk image
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build and verify universal disk image
+        run: |
+          bash mac/build-mac.sh
+          lipo -verify_arch arm64 x86_64 mac/build/bktranslation.app/Contents/MacOS/bktranslation
+          hdiutil verify mac/build/bktranslation.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BK-Translate-macOS-Universal
+          path: mac/build/bktranslation.dmg
+          if-no-files-found: error
