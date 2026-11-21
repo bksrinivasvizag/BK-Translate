@@ -43,7 +43,7 @@ jobs:
       - name: Build and verify universal disk image
         run: |
           bash mac/build-mac.sh
-          lipo -verify_arch arm64 x86_64 mac/build/bktranslation.app/Contents/MacOS/bktranslation
+          lipo mac/build/bktranslation.app/Contents/MacOS/bktranslation -verify_arch arm64 x86_64
           hdiutil verify mac/build/bktranslation.dmg
       - uses: actions/upload-artifact@v4
         with:
