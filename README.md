@@ -2,6 +2,19 @@
 
 BK Translate sends and receives live translation audio over a local network.
 
+## Download
+
+These links always give the newest version.
+
+| Computer | Download |
+|---|---|
+| **Windows 10 and 11** (installer) | [BK-Translate-Windows-Setup.exe](https://github.com/bksrinivasvizag/BK-Translate/releases/latest/download/BK-Translate-Windows-Setup.exe) |
+| **Windows** (portable, no install) | [BK-Translate-Windows-Portable.zip](https://github.com/bksrinivasvizag/BK-Translate/releases/latest/download/BK-Translate-Windows-Portable.zip) |
+| **Mac, macOS 13 and newer** | [bktranslation.dmg](https://github.com/bksrinivasvizag/BK-Translate/releases/latest/download/bktranslation.dmg) |
+| **Mac** (portable) | [BK-Translate-macOS-Portable.zip](https://github.com/bksrinivasvizag/BK-Translate/releases/latest/download/BK-Translate-macOS-Portable.zip) |
+
+All versions are on the [Releases page](https://github.com/bksrinivasvizag/BK-Translate/releases). The packages are not code-signed (see below), so Windows or macOS may ask for confirmation the first time.
+
 ## Packages
 
 | Platform | Installer | Portable |
